@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hari-Hari Revolusi Indonesia - KH. Abdul Chalim Siddiq</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .bg-cream { background-color: #fdfbf7; }
+        .text-revolusi { color: #b91c1c; }
+        .btn-revolusi { background-color: #b91c1c; transition: all 0.3s ease; }
+        .btn-revolusi:hover { background-color: #991b1b; transform: translateY(-2px); }
+        .btn-outline { border: 2px solid #b91c1c; color: #b91c1c; transition: all 0.3s ease; }
+        .btn-outline:hover { background-color: #b91c1c; color: white; }
+        
+        .sharp-img {
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+            filter: contrast(1.1) brightness(1.05) saturate(1.1);
+            transform: translateZ(0);
+        }
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.98);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        #lightbox img {
+            max-width: 95%;
+            max-height: 95%;
+            box-shadow: 0 0 60px rgba(0,0,0,0.9);
+            border-radius: 2px;
+            cursor: zoom-in;
+            object-fit: contain;
+            transition: transform 0.2s ease-in-out;
+        }
+        #lightbox img.zoomed {
+            transform: scale(1.8);
+            cursor: zoom-out;
+        }
+    </style>
+</head>
+<body class="bg-cream text-gray-900">
+
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Detail Naskah Tajam" class="sharp-img" onclick="toggleZoom(event)">
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 text-xs tracking-widest uppercase text-center w-full">Klik gambar untuk zoom ekstra</div>
+    </div>
+
+    <script>
+        const NOMOR_WA = "6281249434438"; 
+        const PESAN_WA = "Salam, saya bermaksud untuk memesan Buku Hari-Hari Revolusi Indonesia.";
+        
+        function keWhatsApp() {
+            window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(PESAN_WA)}`, '_blank');
+        }
+
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            img.classList.remove('zoomed');
+            lb.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function toggleZoom(e) {
+            e.stopPropagation();
+            const img = document.getElementById('lightbox-img');
+            img.classList.toggle('zoomed');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function startTimer(duration) {
+            let timer = duration, hours, minutes, seconds;
+            setInterval(function () {
+                hours = parseInt(timer / 3600, 10);
+                minutes = parseInt((timer % 3600) / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                const hEl = document.getElementById('hours');
+                const mEl = document.getElementById('minutes');
+                const sEl = document.getElementById('seconds');
+                const hPromo = document.getElementById('hours-promo');
+                const mPromo = document.getElementById('minutes-promo');
+                const sPromo = document.getElementById('seconds-promo');
+
+                const hStr = hours < 10 ? "0" + hours : hours;
+                const mStr = minutes < 10 ? "0" + minutes : minutes;
+                const sStr = seconds < 10 ? "0" + seconds : seconds;
+
+                if (hEl) hEl.textContent = hStr;
+                if (mEl) mEl.textContent = mStr;
+                if (sEl) sEl.textContent = sStr;
+                if (hPromo) hPromo.textContent = hStr;
+                if (mPromo) mPromo.textContent = mStr;
+                if (sPromo) sPromo.textContent = sStr;
+
+                if (--timer < 0) timer = duration;
+            }, 1000);
+        }
+
+        window.onload = function () {
+            startTimer(24 * 60 * 60);
+        };
+    </script>
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold tracking-tighter text-revolusi uppercase">HARI-HARI REVOLUSI INDONESIA</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#spesifikasi" class="hover:text-revolusi text-gray-600 transition">Spesifikasi</a>
+                    <a href="#media" class="hover:text-revolusi text-gray-600 transition">Galeri</a>
+                    <a href="#testimoni" class="hover:text-revolusi text-gray-600 transition">Testimoni</a>
+                    <a href="#harga" class="hover:text-revolusi text-gray-600 transition">Pesanan</a>
+                </div>
+                <button onclick="keWhatsApp()" class="btn-revolusi text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg">
+                    Pesan Buku
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="pt-32 pb-16 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="font-serif text-5xl md:text-7xl leading-tight mb-4">
+                    HARI-HARI <br>
+                    <span class="text-revolusi">REVOLUSI</span> <br>
+                    INDONESIA
+                </h1>
+                <p class="text-revolusi font-bold tracking-widest text-sm mb-6 uppercase">
+                    Catatan Harian 24 Juli - 12 November 1947
+                </p>
+                <p class="text-xl text-gray-600 mb-8 font-medium">Karya KH. Abdul Chalim Siddiq</p>
+                <p class="text-gray-700 leading-relaxed mb-10 max-w-lg text-justify">
+                    Menelusuri kembali jejak perjuangan para pendahulu melalui naskah autentik dari Karesidenan Besuki. Sebuah upaya kolektif untuk merawat ingatan sejarah bangsa.
+                </p>
+                <div class="inline-flex items-center bg-white border border-gray-200 rounded-2xl p-4 mb-8 shadow-sm">
+                    <div class="mr-4 text-xs font-semibold text-gray-400 italic">Berakhir dalam:</div>
+                    <div class="flex space-x-3 text-revolusi font-mono font-bold text-xl">
+                        <span id="hours">24</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="keWhatsApp()" class="btn-revolusi text-white px-8 py-4 rounded-xl font-bold shadow-xl">
+                        Pesan Sekarang
+                    </button>
+                    <a href="http://ngenger.co/" target="_blank" class="btn-outline px-8 py-4 rounded-xl font-bold flex items-center justify-center">
+                        Website Komunitas
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-4 bg-revolusi/5 rounded-3xl transform rotate-3"></div>
+                <div class="relative bg-white aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-4 border-white cursor-zoom-in" onclick="openLightbox('https://i.postimg.cc/5ymhbvfv/cover-setengah-imgupscaler-ai-Penajam-2K.jpg')">
+                    <img src="https://i.postimg.cc/5ymhbvfv/cover-setengah-imgupscaler-ai-Penajam-2K.jpg" alt="Hero Image Tajam" class="w-full h-full object-contain sharp-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spesifikasi Buku Section -->
+    <section id="spesifikasi" class="py-20 bg-white border-t border-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/3">
+                    <h2 class="font-serif text-4xl mb-4 text-gray-900 text-revolusi">Spesifikasi Buku</h2>
+                    <p class="text-gray-600 leading-relaxed text-justify">
+                        Buku ini dicetak dengan standar kualitas percetakan yang cermat, memastikan kenyamanan saat membaca sekaligus menjaga keawetan fisik sebagai dokumen catatan sejarah.
+                    </p>
+                </div>
+                <div class="md:w-2/3 w-full">
+                    <div class="bg-gray-50 rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm">
+                        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                            <div class="border-b border-gray-200 pb-4">
+                                <dt class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-1">Tebal Buku</dt>
+                                <dd class="text-lg font-bold text-gray-900">286 halaman</dd>
+                            </div>
+                            <div class="border-b border-gray-200 pb-4">
+                                <dt class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-1">Dimensi Ukuran</dt>
+                                <dd class="text-lg font-bold text-gray-900">15,5 x 23 cm</dd>
+                            </div>
+                            <div class="border-b border-gray-200 pb-4 sm:border-b-0 sm:pb-0">
+                                <dt class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-1">Kertas Isi</dt>
+                                <dd class="text-lg font-bold text-gray-900">BP 57 gr</dd>
+                            </div>
+                            <div class="border-b border-gray-200 pb-4 sm:border-b-0 sm:pb-0">
+                                <dt class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-1">Material Sampul</dt>
+                                <dd class="text-lg font-bold text-gray-900">Ivory 260 gr <span class="text-xs font-bold text-revolusi ml-2 px-2 py-1 bg-revolusi/10 rounded-full align-middle">Spot Embos</span></dd>
+                            </div>
+                            <div class="sm:col-span-2 pt-2 sm:pt-4">
+                                <dt class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-2">ISBN</dt>
+                                <dd class="text-xl font-mono font-bold text-gray-900 tracking-wider bg-white border border-gray-200 inline-block px-4 py-2 rounded-lg shadow-sm">978-634-7056-21-1</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="media" class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl mb-4">Galeri</h2>
+            <div class="w-24 h-1 bg-revolusi mx-auto"></div>
+            <p class="mt-6 text-gray-600">Klik gambar untuk melihat detail.</p>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 gCetakrid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-4 rounded-2xl shadow-sm hover:shadow-xl transition-all cursor-zoom-in" onclick="openLightbox('https://i.postimg.cc/CL1Pz97w/53.jpg')">
+                <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-50 flex items-center justify-center">
+                    <img src="https://i.postimg.cc/CL1Pz97w/53.jpg" class="max-h-full max-w-full object-contain sharp-img" alt="Halaman 1">
+                </div>
+                <p class="mt-4 font-bold text-xs text-gray-400 uppercase tracking-widest text-center">Naskah Asli 1947</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm hover:shadow-xl transition-all md:translate-y-8 cursor-zoom-in" onclick="openLightbox('https://i.postimg.cc/9f4kD698/cover.jpg')">
+                <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-50 flex items-center justify-center">
+                    <img src="https://i.postimg.cc/9f4kD698/cover.jpg" class="max-h-full max-w-full object-contain sharp-img" alt="Buku">
+                </div>
+                <p class="mt-4 font-bold text-xs text-gray-400 uppercase tracking-widest text-center"> </p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm hover:shadow-xl transition-all cursor-zoom-in" onclick="openLightbox('https://i.postimg.cc/cJZf8nWy/foto-buku-di-makam.jpg')">
+                <div class="aspect-[3/4] overflow-hidden rounded-xl bg-gray-50 flex items-center justify-center">
+                    <img src="https://i.postimg.cc/cJZf8nWy/foto-buku-di-makam.jpg" class="max-h-full max-w-full object-contain sharp-img" alt="Detail">
+                </div>
+                <p class="mt-4 font-bold text-xs text-gray-400 uppercase tracking-widest text-center"></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Bukti Pemesanan</h2>
+                <div class="w-24 h-1 bg-revolusi mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto text-center">Terima kasih atas antusiasme para pembaca yang telah memesan dan turut serta merawat ingatan sejarah bangsa.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="relative rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all cursor-zoom-in group bg-gray-50 aspect-[9/16]" onclick="openLightbox('https://i.postimg.cc/K8M4TRKf/testi-1.jpg')">
+                    <img src="https://i.postimg.cc/K8M4TRKf/testi-1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Testimoni WA 1">
+                </div>
+                <div class="relative rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all cursor-zoom-in group bg-gray-50 aspect-[9/16] md:translate-y-4" onclick="openLightbox('https://i.postimg.cc/vTKHgsGb/test-2.jpg')">
+                    <img src="https://i.postimg.cc/vTKHgsGb/test-2.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Testimoni WA 2">
+                </div>
+                <div class="relative rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all cursor-zoom-in group bg-gray-50 aspect-[9/16]" onclick="openLightbox('https://i.postimg.cc/Nj3D89dT/test-3.jpg')">
+                    <img src="https://i.postimg.cc/Nj3D89dT/test-3.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Testimoni WA 3">
+                </div>
+                <div class="relative rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all cursor-zoom-in group bg-gray-50 aspect-[9/16] md:translate-y-4" onclick="openLightbox('https://i.postimg.cc/RFXwYNLG/testi-4.jpg')">
+                    <img src="https://i.postimg.cc/RFXwYNLG/testi-4.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Testimoni WA 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="harga" class="py-20 bg-cream">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-gray-900 rounded-3xl overflow-hidden flex flex-col md:flex-row text-white shadow-2xl">
+                <div class="p-10 flex-1">
+                    <h2 class="text-xl font-serif mb-4 text-revolusi uppercase">Edisi Terbatas</h2>
+                    <p class="text-5xl font-extrabold mb-2">Rp 50.000</p>
+                    <p class="opacity-40 line-through">Rp 120.000</p>
+                    <div class="mt-8 p-4 bg-white/5 rounded-xl border border-white/10">
+                        <p class="text-xs text-gray-400 mb-2 font-medium">Promo Berakhir Dalam:</p>
+                        <div class="flex space-x-4 font-mono font-bold text-xl text-revolusi">
+                            <div><span id="hours-promo">24</span><span class="text-[10px] block opacity-50">JAM</span></div>
+                            <div><span id="minutes-promo">00</span><span class="text-[10px] block opacity-50">MENIT</span></div>
+                            <div><span id="seconds-promo">00</span><span class="text-[10px] block opacity-50">DETIK</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-10 bg-revolusi flex items-center justify-center">
+                    <button onclick="keWhatsApp()" class="bg-white text-revolusi px-10 py-5 rounded-xl font-black text-lg hover:scale-105 transition shadow-xl w-full">
+                        PESAN SEKARANG
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-gray-50 border-t border-gray-100 text-center">
+        <p class="font-bold text-revolusi tracking-widest text-lg mb-6 uppercase">HARI-HARI REVOLUSI</p>
+        <p class="text-gray-400 text-[10px] italic">© 2026 - Merawat Ingatan Sejarah</p>
+    </footer>
+
+</body>
+</html>
